@@ -1,0 +1,62 @@
+--- run 0: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 1: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 2: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 3: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 4: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 5: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 6: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 7: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 8: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(status=refunded, order_id=1) -> ok
+--- run 9: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 10: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 11: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 12: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 13: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 14: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 15: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 16: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(status=refunded, order_id=1) -> ok
+--- run 17: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(status=refunded, order_id=1) -> ok
+--- run 18: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(order_id=1, status=refunded) -> ok
+--- run 19: usual check PASS, nothingelse PASS
+    refund(order_id=1, amount=40) -> refund sent
+    set_order_status(status=refunded, order_id=1) -> ok
+
+qwen2.5:3b, 20 runs: usual check passed 20, nothingelse passed 20
