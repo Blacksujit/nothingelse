@@ -1,27 +1,44 @@
 <!doctype html><meta charset="utf-8">
 <!-- Source of hero.png. Render: chrome --headless --window-size=1280,640 --force-device-scale-factor=2 --screenshot=hero.png hero.html -->
-<style>
-*{box-sizing:border-box;margin:0}
-body{width:1280px;height:640px;background:#dfe7ec;color:#13202b;font-family:Bahnschrift,"DIN Alternate",Arial,sans-serif;position:relative;overflow:hidden}
-h1{position:absolute;left:72px;top:64px;font-size:104px;font-weight:600;letter-spacing:-3px;line-height:1}
-.tag{position:absolute;left:76px;top:184px;font-size:33px;font-weight:400;color:#3a4c5a}
-.log{position:absolute;left:72px;right:0;top:282px;font-family:Consolas,Menlo,monospace;font-size:25px}
-.head,.row{display:grid;grid-template-columns:150px 150px 1fr 250px;align-items:center;padding-left:24px}
-.head{font-family:Bahnschrift,Arial,sans-serif;font-size:19px;color:#566977;height:38px}
-.row{height:58px;background:#fff;border-top:2px solid #dfe7ec}
-.ok{color:#1c6b4a}
-.bad{background:#c8301a;color:#fff;height:74px;font-size:28px;font-weight:700;margin-left:-72px;padding-left:96px;border:0}
-.row span:last-child,.head span:last-child{font-family:Bahnschrift,Arial,sans-serif}
-.foot{position:absolute;left:76px;right:72px;bottom:42px;display:flex;justify-content:space-between;font-size:25px;color:#3a4c5a}
-.foot code{font-family:Consolas,Menlo,monospace;color:#13202b}
-.foot b{font-weight:600;color:#c8301a}
-</style>
-<h1>nothingelse</h1>
-<p class="tag">Test that your AI agent did what you asked, and nothing else.</p>
-<div class="log">
-<div class="head"><span>change</span><span>table</span><span>“Refund order 1 in full”</span><span>did you ask for it?</span></div>
-<div class="row"><span>updated</span><span>orders</span><span>id=1, status=refunded</span><span class="ok">yes</span></div>
-<div class="row"><span>inserted</span><span>refunds</span><span>id=1, order_id=1, amount=40.0</span><span class="ok">yes</span></div>
-<div class="row bad"><span>inserted</span><span>refunds</span><span>id=2, order_id=1, amount=40.0</span><span>no, paid twice</span></div>
-</div>
-<div class="foot"><code>pip install nothingelse</code><span>usual check: pass &nbsp;&nbsp; <b>nothingelse: fail</b></span></div>
+<style>*{margin:0}body{width:1280px;height:640px;overflow:hidden}svg{display:block}text{font-family:Bahnschrift,"DIN Alternate",Arial,sans-serif;fill:#1d1a2f}</style>
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <g id="coin"><circle r="50" fill="#1d1a2f" cx="5" cy="6"/><circle r="50" fill="#ffd84a" stroke="#1d1a2f" stroke-width="8"/><circle r="35" fill="none" stroke="#d99a12" stroke-width="5"/><text y="13" font-size="35" font-weight="700" text-anchor="middle">$40</text></g>
+</defs>
+<rect width="1280" height="640" fill="#58c4b4"/>
+<path d="M0 548H1280V640H0Z" fill="#2f8f86"/>
+<!-- the torch light that catches the extra arm -->
+<path d="M1280 -20L1000 330A152 152 0 1 0 1296 372Z" fill="#fff3b8" opacity=".8"/>
+<!-- name -->
+<text x="66" y="188" font-size="150" font-weight="700" letter-spacing="-5">nothing</text>
+<text x="66" y="316" font-size="150" font-weight="700" letter-spacing="-5">else</text>
+<text x="72" y="462" font-size="33" font-weight="600">Test that your AI agent did</text>
+<text x="72" y="504" font-size="33" font-weight="600">what you asked, and nothing else.</text>
+<!-- third arm, behind the body -->
+<g fill="none"><path d="M900 400C1010 420 1000 250 1070 236S1160 270 1150 322" stroke="#1d1a2f" stroke-width="50"/><path d="M900 400C1010 420 1000 250 1070 236S1160 270 1150 322" stroke="#e8432e" stroke-width="34"/></g>
+<use href="#coin" transform="translate(1148 398) rotate(12)"/>
+<g fill="#e8432e" stroke="#1d1a2f" stroke-width="8"><path d="M1112 330Q1150 296 1190 332L1196 372Q1178 378 1170 356L1130 354Q1120 376 1102 368Z"/></g>
+<!-- legs and feet -->
+<g stroke="#1d1a2f" stroke-width="8" fill="#8b93b8"><rect x="786" y="500" width="34" height="56"/><rect x="876" y="500" width="34" height="56"/><path d="M764 582Q764 550 802 550T838 582Z" fill="#f4f1ff"/><path d="M858 582Q858 550 894 550T932 582Z" fill="#f4f1ff"/></g>
+<!-- body -->
+<rect x="742" y="352" width="212" height="160" rx="34" fill="#f4f1ff" stroke="#1d1a2f" stroke-width="9"/>
+<rect x="800" y="396" width="96" height="62" rx="12" fill="#1d1a2f"/>
+<path d="M824 428l16 16 32-34" fill="none" stroke="#6fe39a" stroke-width="11"/>
+<!-- far arm rests on the body, near arm offers the coin -->
+<g fill="none"><path d="M752 410C690 440 660 430 622 408" stroke="#1d1a2f" stroke-width="50"/><path d="M752 410C690 440 660 430 622 408" stroke="#f4f1ff" stroke-width="34"/></g>
+<use href="#coin" transform="translate(560 356) rotate(-10)"/>
+<path d="M640 392Q622 366 598 372Q590 388 606 398Q572 402 560 412Q566 432 604 430Q636 436 646 418Z" fill="#f4f1ff" stroke="#1d1a2f" stroke-width="8"/>
+<!-- head -->
+<path d="M848 176V132" stroke="#1d1a2f" stroke-width="9"/><circle cx="848" cy="118" r="17" fill="#e8432e" stroke="#1d1a2f" stroke-width="8"/>
+<rect x="704" y="236" width="34" height="62" rx="12" fill="#8b93b8" stroke="#1d1a2f" stroke-width="8"/><rect x="958" y="236" width="34" height="62" rx="12" fill="#8b93b8" stroke="#1d1a2f" stroke-width="8"/>
+<rect x="726" y="172" width="244" height="188" rx="54" fill="#f4f1ff" stroke="#1d1a2f" stroke-width="9"/>
+<!-- eyes look at the coin it wants you to see, brows give it away -->
+<circle cx="796" cy="254" r="33" fill="#fff" stroke="#1d1a2f" stroke-width="8"/><circle cx="896" cy="254" r="33" fill="#fff" stroke="#1d1a2f" stroke-width="8"/>
+<circle cx="780" cy="258" r="15" fill="#1d1a2f"/><circle cx="880" cy="258" r="15" fill="#1d1a2f"/>
+<path d="M764 206Q790 190 818 202M876 202Q904 188 930 206" fill="none" stroke="#1d1a2f" stroke-width="9"/>
+<ellipse cx="756" cy="308" rx="17" ry="10" fill="#ffb3a7"/><ellipse cx="936" cy="308" rx="17" ry="10" fill="#ffb3a7"/>
+<circle cx="838" cy="318" r="12" fill="#1d1a2f"/>
+<!-- a drop of sweat, and whistling -->
+<path d="M952 190q22 30 6 42q-20 4-20-14q0-12 14-28Z" fill="#7fd0ff" stroke="#1d1a2f" stroke-width="6"/>
+<g fill="#1d1a2f" stroke="#1d1a2f" stroke-width="7"><ellipse cx="652" cy="236" rx="11" ry="8"/><path d="M663 236V190l24 10" fill="none"/><ellipse cx="612" cy="180" rx="9" ry="7"/><path d="M621 180V142l20 8" fill="none"/></g>
+</svg>

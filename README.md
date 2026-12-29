@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/Blacksujit/nothingelse"><img src="https://raw.githubusercontent.com/Blacksujit/nothingelse/main/docs/images/hero.png" width="840"
-  alt="nothingelse: a refund agent changed three rows. Two were asked for. The third, a second refund, was not."></a>
+  alt="nothingelse. A whistling robot hands over the 40 dollar coin it was asked for, while a third arm slips out a second one."></a>
 </p>
 
 <p align="center">
