@@ -68,12 +68,10 @@ kind of mistake, not how often your agent makes it.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Read the database] --> B[Your agent runs] --> C[Read it again] --> D{Same changes<br>you listed?}
-  D -- yes --> E[Test passes]
-  D -- "extra, missing or repeated" --> F[Test fails and<br>names the row]
-```
+1. Read every table before your agent runs.
+2. Let the agent do its work.
+3. Read every table again and compare.
+4. Match each change to one you listed. Anything extra, missing or repeated fails the test, and the message names the row.
 
 It works with any agent or framework, because it looks only at the database. No model, no account, nothing leaves your machine.
 
