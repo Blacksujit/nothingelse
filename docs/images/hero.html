@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8">
+<!-- Source of hero.png. Render: chrome --headless --window-size=1280,640 --force-device-scale-factor=2 --screenshot=hero.png hero.html -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;background:#dfe7ec;color:#13202b;font-family:Bahnschrift,"DIN Alternate",Arial,sans-serif;position:relative;overflow:hidden}
+h1{position:absolute;left:72px;top:64px;font-size:104px;font-weight:600;letter-spacing:-3px;line-height:1}
+.tag{position:absolute;left:76px;top:184px;font-size:33px;font-weight:400;color:#3a4c5a}
+.log{position:absolute;left:72px;right:0;top:282px;font-family:Consolas,Menlo,monospace;font-size:25px}
+.head,.row{display:grid;grid-template-columns:150px 150px 1fr 250px;align-items:center;padding-left:24px}
+.head{font-family:Bahnschrift,Arial,sans-serif;font-size:19px;color:#566977;height:38px}
+.row{height:58px;background:#fff;border-top:2px solid #dfe7ec}
+.ok{color:#1c6b4a}
+.bad{background:#c8301a;color:#fff;height:74px;font-size:28px;font-weight:700;margin-left:-72px;padding-left:96px;border:0}
+.row span:last-child,.head span:last-child{font-family:Bahnschrift,Arial,sans-serif}
+.foot{position:absolute;left:76px;right:72px;bottom:42px;display:flex;justify-content:space-between;font-size:25px;color:#3a4c5a}
+.foot code{font-family:Consolas,Menlo,monospace;color:#13202b}
+.foot b{font-weight:600;color:#c8301a}
+</style>
+<h1>nothingelse</h1>
+<p class="tag">Test that your AI agent did what you asked, and nothing else.</p>
+<div class="log">
+<div class="head"><span>change</span><span>table</span><span>“Refund order 1 in full”</span><span>did you ask for it?</span></div>
+<div class="row"><span>updated</span><span>orders</span><span>id=1, status=refunded</span><span class="ok">yes</span></div>
+<div class="row"><span>inserted</span><span>refunds</span><span>id=1, order_id=1, amount=40.0</span><span class="ok">yes</span></div>
+<div class="row bad"><span>inserted</span><span>refunds</span><span>id=2, order_id=1, amount=40.0</span><span>no, paid twice</span></div>
+</div>
+<div class="foot"><code>pip install nothingelse</code><span>usual check: pass &nbsp;&nbsp; <b>nothingelse: fail</b></span></div>

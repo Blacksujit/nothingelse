@@ -1,0 +1,10 @@
+name: Idea
+description: Something you could not test with it
+labels: [enhancement]
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: What were you trying to test?
+      description: The real case helps more than the feature.
+    validations: { required: true }

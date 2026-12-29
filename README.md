@@ -1,3 +1,25 @@
+<p align="center">
+  <a href="https://github.com/Blacksujit/nothingelse"><img src="https://raw.githubusercontent.com/Blacksujit/nothingelse/main/docs/images/hero.png" width="840"
+  alt="nothingelse: a refund agent changed three rows. Two were asked for. The third, a second refund, was not."></a>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/nothingelse/"><img src="https://img.shields.io/pypi/v/nothingelse" alt="PyPI version"></a>
+  <a href="https://github.com/Blacksujit/nothingelse/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/Blacksujit/nothingelse/test.yml?branch=main&label=tests" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/dependencies-0-blue" alt="No dependencies for SQLite">
+  <a href="https://github.com/Blacksujit/nothingelse/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#does-this-really-happen">Proof</a> ·
+  <a href="#use">Use</a> ·
+  <a href="https://github.com/Blacksujit/nothingelse/blob/main/docs/postgres.md">Postgres</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="https://github.com/Blacksujit/nothingelse/blob/main/CONTRIBUTING.md">Contributing</a>
+</p>
+
 # nothingelse
 
 **Test that your AI agent did what you asked, and nothing else.**
@@ -7,6 +29,8 @@ Your test checks "is the order refunded?" and passes.
 
 `nothingelse` compares the database before and after the agent runs. You list the changes you asked for.
 Any other change fails the test.
+
+## Quick start
 
 ```
 pip install nothingelse
@@ -42,6 +66,17 @@ Done more than once:
 In the other 16 runs the customer was refunded twice. This is one small model and one planted timeout: it shows the
 kind of mistake, not how often your agent makes it.
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Read the database] --> B[Your agent runs] --> C[Read it again] --> D{Same changes<br>you listed?}
+  D -- yes --> E[Test passes]
+  D -- "extra, missing or repeated" --> F[Test fails and<br>names the row]
+```
+
+It works with any agent or framework, because it looks only at the database. No model, no account, nothing leaves your machine.
+
 ## Use
 
 - `inserted(table, **columns)`: one new row.
@@ -56,17 +91,9 @@ kind of mistake, not how often your agent makes it.
 Each expected change covers one row. Columns the agent wrote but you did not list also fail the test, except the primary
 key, empty values and column defaults. Created, altered or dropped tables and indexes are changes to `sqlite_schema`.
 
-### Postgres
+Postgres details, such as schemas, `now()` columns and row-level security, are in [docs/postgres.md](https://github.com/Blacksujit/nothingelse/blob/main/docs/postgres.md).
 
-- Tables outside the `public` schema are named `schema.table`.
-- Columns filled by `now()` or another function count as written, so most apps want `ignore="*.created_at"`.
-- Changed tables, constraints, indexes, views, sequences, triggers and functions are changes to `pg_schema`.
-- An idle connection or a URL sees what has been committed. A connection with an open transaction sees that transaction.
-- If row-level security hides rows from your user, you get an error, not a pass. The same goes for a table you may not read:
-  use a user that may read everything, or `ignore` the table.
-- With no primary key or unique index without empty values, an update shows as one row deleted and one inserted.
-- Not watched: roles, grants, row-level security policies, types, sequence counters, foreign tables, the rows of
-  materialized views, and tables that belong to an extension.
+### Score a run
 
 To score a run instead of failing it, for evals or RL rewards:
 
@@ -106,9 +133,17 @@ production. If you need any of that, use it.
 
 The code is in `examples/compare`. The author of `nothingelse` wrote all four, so check them against your own case.
 
-## Development
+## Contributing
 
-- `pip install -e ".[dev]"`, then `pytest`. Postgres tests are skipped unless `NOTHINGELSE_PG_URL` is set.
-- `tools/test-in-docker.sh 17 3.10` runs everything against a real Postgres.
+Bug reports with a small failing example help most. See [CONTRIBUTING.md](https://github.com/Blacksujit/nothingelse/blob/main/CONTRIBUTING.md) to run the tests,
+[SECURITY.md](https://github.com/Blacksujit/nothingelse/blob/main/SECURITY.md) to report a security problem, and [CHANGELOG.md](https://github.com/Blacksujit/nothingelse/blob/main/CHANGELOG.md) for what changed.
 
-MIT licence.
+## Star history
+
+<a href="https://star-history.com/#Blacksujit/nothingelse&Date">
+  <img src="https://api.star-history.com/svg?repos=Blacksujit/nothingelse&type=Date" width="600" alt="Star history chart">
+</a>
+
+## Licence
+
+[MIT](https://github.com/Blacksujit/nothingelse/blob/main/LICENSE)

@@ -1,0 +1,22 @@
+name: Wrong result or crash
+description: It passed when it should fail, failed when it should pass, or crashed
+labels: [bug]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest example that shows it
+      description: Tables, the change that was made, and your expect_only call. Please leave out real customer data.
+      render: python
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: nothingelse 0.1.0, Python 3.13, SQLite or Postgres 18
+    validations: { required: true }
